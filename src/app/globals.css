@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --canvas: 249 250 251;
+    --canvas-2: 243 244 246;
+    --surface: 255 255 255;
+    --surface-2: 243 244 246;
+    --ink: 10 28 61;
+    --ink-2: 31 41 55;
+    --body: 55 65 81;
+    --muted: 75 85 99;
+    --subtle: 107 114 128;
+    --faint: 156 163 175;
+    --line: 17 24 39;
+    color-scheme: light;
+  }
+
+  .dark {
+    --canvas: 0 0 0;
+    --canvas-2: 10 10 10;
+    --surface: 23 23 23;
+    --surface-2: 38 38 38;
+    --ink: 255 255 255;
+    --ink-2: 229 229 229;
+    --body: 212 212 212;
+    --muted: 163 163 163;
+    --subtle: 115 115 115;
+    --faint: 82 82 82;
+    --line: 255 255 255;
+    color-scheme: dark;
+  }
+
+  @media (min-width: 1920px) {
+    html {
+      font-size: 17px;
+    }
+  }
+
+  body {
+    @apply bg-canvas font-sans text-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold text-ink;
+  }
+}
+
+@layer components {
+  /* Rich-text styles used for long-form content */
+  .prose-school {
+    font-size: 15px;
+    line-height: 1.85;
+    @apply text-slate-600;
+  }
+  @media (min-width: 768px) {
+    .prose-school {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+  }
+  .prose-school > * + * {
+    margin-top: 1rem;
+  }
+  .prose-school h2 {
+    @apply mt-8 font-display text-2xl text-navy-900;
+  }
+  .prose-school h3 {
+    @apply mt-6 font-display text-xl text-navy-900;
+  }
+  .prose-school ul {
+    @apply space-y-2 pl-0;
+  }
+  .prose-school ul > li {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+  .prose-school ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 0.7em;
+    height: 0.5rem;
+    width: 0.5rem;
+    border-radius: 9999px;
+    @apply bg-gold-500;
+  }
+  .prose-school ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+  .prose-school ol ::marker,
+  .prose-school ol::marker {
+    font-weight: 600;
+    color: rgb(18 108 181);
+  }
+  .prose-school strong {
+    @apply font-semibold text-navy-900;
+  }
+  .prose-school a {
+    @apply font-medium text-brand-600 underline-offset-2 hover:underline;
+  }
+
+  /* Skeleton loading shimmer */
+  .skeleton-shimmer {
+    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  /* Mini month calendar day cells (academic calendar) */
+  .cal-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    color: #334155;
+  }
+  .cal-compact .cal-day {
+    aspect-ratio: auto;
+    height: 5.2mm;
+    border-radius: 2px;
+  }
+  .cal-day[data-t="w"] {
+    background: #ecfdf5;
+    color: #047857;
+  }
+  .cal-day[data-t="holiday"] {
+    background: #ffe4e6;
+    color: #9f1239;
+  }
+  .cal-day[data-t="vacation"] {
+    background: #ede9fe;
+    color: #5b21b6;
+  }
+  .cal-day[data-t="exam"] {
+    background: #e0f2fe;
+    color: #075985;
+  }
+  .cal-day[data-t="event"] {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  .cal-day[data-t="meeting"] {
+    background: #d1fae5;
+    color: #065f46;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Ticker pauses on hover/focus */
+.marquee-track:focus-within,
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Scroll reveal: elements marked data-reveal fade/slide in as they enter the
+   viewport. Pure CSS (scroll-driven animations) — browsers without support,
+   and users who prefer reduced motion, simply see the content immediately. */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .print-sheet {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+}
